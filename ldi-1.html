@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Longdinovat | Strategic Operating Systems</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.png">
+
+<style>
+
+/* ===== BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#0f172a;background:#fff;}
+.container{max-width:1200px;margin:auto;padding:0 24px}
+
+/* ===== NAV ===== */
+nav{position:fixed;width:100%;background:#fff;border-bottom:1px solid #eee;z-index:1000;}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;height:80px;}
+.logo{height:70px;}
+.menu{display:flex;gap:28px;}
+.menu a{text-decoration:none;color:#0f172a;font-size:14px;font-weight:500;}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+
+  background:
+    linear-gradient(rgba(2,6,23,0.50), rgba(2,6,23,0.50)),
+    url('hero.png'); /* change to your image name */
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  color:#fff;
+}
+.hero h1{font-size:56px;line-height:1.2;}
+.hero p{margin-top:20px;font-size:18px;color:#cbd5e1;}
+.btn{margin-top:30px;padding:14px 28px;background:#f5b942;border:none;border-radius:6px;font-weight:600;cursor:pointer;}
+
+/* ===== SECTION ===== */
+section{padding:100px 0;}
+h2{font-size:32px;margin-bottom:20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:20px;}
+.card{padding:24px;border-radius:10px;background:#f8fafc;transition:0.3s;}
+.card:hover{transform:translateY(-6px);border-left:4px solid #f5b942;}
+
+/* ===== SEF ===== */
+.sef{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.sef div{padding:24px;background:#020617;color:#fff;border-radius:10px;}
+
+/* ===== MVV ===== */
+.mvv{background:#f8fafc;}
+.mvv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+.mvv-card{padding:24px;border-left:4px solid #f5b942;background:#fff;border-radius:8px;}
+
+/* ===== STORY ===== */
+.story p{max-width:700px;margin-bottom:16px;color:#475569;}
+
+/* ===== CTA ===== */
+.cta-section{background:#f1f5f9;color:#0f172a;text-align:center;}
+
+/* ===== FOOTER ===== */
+.footer {
+  background:#1E293B;
+  color:#cbd5e1;
+  padding:80px 0 40px;
+  margin-top:80px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:40px;
+}
+
+.footer-logo {
+  height:40px;
+  margin-bottom:20px;
+}
+
+.footer-text {
+  font-size:14px;
+  margin-bottom:12px;
+}
+
+.footer-signature {
+  font-size:12px;
+  color:#f5b942;
+}
+
+.footer h4 {
+  margin-bottom:12px;
+  font-size:14px;
+  color:#fff;
+}
+
+.footer ul {
+  list-style:none;
+}
+
+.footer li {
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.footer a {
+  color:#cbd5e1;
+  text-decoration:none;
+}
+
+.footer a:hover {
+  color:#f5b942;
+}
+
+.footer-bottom {
+  margin-top:40px;
+  text-align:center;
+  font-size:12px;
+  color:#64748b;
+}
+
+
+@media(max-width:768px){
+.menu{display:none;}
+.hero h1{font-size:36px;}
+.sef{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="container nav-inner">
+<img src="logo-light.png" class="logo">
+<div class="menu">
+<a href="#">About</a>
+<a href="#">Services</a>
+<a href="#">SEF 4.0</a>
+<a href="#">Insights</a>
+<a href="#">Contact</a>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+<h1>From Vision to High Performance—Powered by Structured Operating Systems</h1>
+<p>
+We embed structured operating systems at the core of strategic planning—aligning structure, systems, and leadership to enable disciplined execution, scalable growth, and resilient organizations.
+</p>
+<button class="btn">Request Strategic Briefing</button>
+</div>
+</section>
+
+<!-- PROBLEM -->
+<section>
+<div class="container">
+<h2>Why Organizations Struggle</h2>
+<div class="grid">
+<div class="card">Misalignment across teams</div>
+<div class="card">Execution inconsistency</div>
+<div class="card">Lack of systems</div>
+<div class="card">Over-reliance on leadership</div>
+</div>
+<p><b>The issue is not effort. It’s system design.</b></p>
+</div>
+</section>
+
+<!-- SOLUTION -->
+<section>
+<div class="container">
+<h2>We Design How Organizations Operate</h2>
+<div class="grid">
+<div class="card">Strategy Alignment</div>
+<div class="card">Organizational Structure</div>
+<div class="card">Execution Systems</div>
+<div class="card">Performance Discipline</div>
+</div>
+</div>
+</section>
+
+<!-- SEF -->
+<section>
+<div class="container">
+<h2>Strategic Excellence Framework (SEF 4.0)</h2>
+<div class="sef">
+<div>Strategic Leadership</div>
+<div>Strategic Service Design</div>
+<div>Execution Systems</div>
+<div>Digital Enablement</div>
+</div>
+</div>
+</section>
+
+<!-- MVV -->
+<section class="mvv">
+<div class="container">
+<h2>Our Core Ideology</h2>
+
+<div class="mvv-grid">
+
+<div class="mvv-card">
+<h3>Vision</h3>
+<p>To redefine how organizations operate by embedding structured systems that enable sustained performance and resilience.</p>
+</div>
+
+<div class="mvv-card">
+<h3>Mission</h3>
+<p>To embed structured operating systems at the core of strategic planning—aligning structure, systems, and leadership for disciplined execution.</p>
+</div>
+
+<div class="mvv-card">
+<h3>Values</h3>
+<p>Strategic Clarity • System Thinking • Integrity • Human-Centered Design • Performance Discipline • Resilience</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+<div class="container">
+<h2>Our Perspective</h2>
+
+<p>
+Across industries, we observed a consistent pattern: organizations with strong ambition and capable teams, yet inconsistent performance.
+</p>
+
+<p>
+The limitation was not strategy, nor talent—it was the absence of structured operating systems embedded within the organization.
+</p>
+
+<p>
+Without structure, execution depends on individuals. With systems, performance becomes repeatable and scalable.
+</p>
+
+<p>
+Longdinovat was established to address this gap—designing organizations that perform by design, not by effort.
+</p>
+
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+<div class="container">
+<h2>Build an Organization That Performs by Design</h2>
+<button class="btn">Start the Conversation</button>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container footer-grid">
+
+<div>
+<img src="logo-dark.png" class="footer-logo">
+<p class="footer-text">
+Embedding structured operating systems at the core of strategic planning to enable high-performance, resilient organizations.
+</p>
+<p class="footer-signature">
+Strategic Excellence • Structured Systems • Digital Enablement • Performance
+</p>
+</div>
+
+<div>
+<h4>Company</h4>
+<ul>
+<li><a href="#">About</a></li>
+<li><a href="#">Services</a></li>
+<li><a href="#">SEF 4.0</a></li>
+<li><a href="#">Insights</a></li>
+</ul>
+</div>
+
+<div>
+<h4>Solutions</h4>
+<ul>
+<li>Strategic Operating System Design</li>
+<li>Organizational Structure & Systems</li>
+<li>Transformation & Implementation</li>
+<li>SEF 4.0 Academy</li>
+</ul>
+</div>
+
+<div>
+<h4>Contact</h4>
+<ul>
+<li>Email: info@longdinovat.com</li>
+<li>Phone: +855 12 616 037</li>
+<li>Phnom Penh, Cambodia</li>
+</ul>
+<button class="btn">Request Briefing</button>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 Longdinovat. All rights reserved.
+</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Longdinovat | Structured Operating Systems</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+BASE
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#ffffff;
+color:#0f172a;
+line-height:1.7;
+overflow-x:hidden;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:0 32px;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+height:90px;
+background:rgba(255,255,255,0.90);
+backdrop-filter:blur(14px);
+border-bottom:1px solid #e2e8f0;
+z-index:1000;
+transition:0.4s;
+}
+
+.nav-inner{
+height:90px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+height:58px;
+}
+
+.menu{
+display:flex;
+gap:38px;
+}
+
+.menu a{
+text-decoration:none;
+color:#0f172a;
+font-size:15px;
+font-weight:500;
+transition:0.3s;
+}
+
+.menu a:hover{
+color:#d4a017;
+}
+
+/* =========================
+HERO
+========================= */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+
+background:
+linear-gradient(rgba(2,6,23,0.68), rgba(2,6,23,0.68)),
+url('hero.png');
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+color:white;
+}
+
+.hero-content{
+max-width:900px;
+}
+
+.hero h1{
+font-size:72px;
+line-height:1.08;
+font-weight:800;
+letter-spacing:-2px;
+margin-bottom:28px;
+}
+
+.hero p{
+font-size:22px;
+max-width:900px;
+color:#cbd5e1;
+margin-bottom:40px;
+}
+
+.hero-stats{
+display:flex;
+gap:50px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.hero-stat{
+font-size:14px;
+color:#e2e8f0;
+}
+
+.btn{
+display:inline-block;
+padding:16px 32px;
+background:#d4a017;
+color:#0f172a;
+font-weight:700;
+border-radius:8px;
+text-decoration:none;
+transition:0.4s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+background:#f5b942;
+}
+
+/* =========================
+SECTION
+========================= */
+
+section{
+padding:140px 0;
+}
+
+.section-title{
+font-size:54px;
+font-weight:800;
+line-height:1.1;
+margin-bottom:24px;
+letter-spacing:-1px;
+}
+
+.section-subtitle{
+font-size:20px;
+color:#475569;
+max-width:760px;
+margin-bottom:60px;
+}
+
+/* =========================
+PROBLEM GRID
+========================= */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:24px;
+margin-top:40px;
+}
+
+.card{
+background:white;
+border:1px solid #e2e8f0;
+padding:36px;
+border-radius:16px;
+transition:0.5s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 20px 50px rgba(0,0,0,0.08);
+border-left:4px solid #d4a017;
+}
+
+.card h3{
+font-size:22px;
+margin-bottom:12px;
+}
+
+.card p{
+color:#64748b;
+}
+
+/* =========================
+STRATEGIC POV
+========================= */
+
+.pov{
+background:#f8fafc;
+}
+
+.pov-text{
+max-width:900px;
+font-size:28px;
+line-height:1.6;
+font-weight:500;
+color:#0f172a;
+}
+
+/* =========================
+FRAMEWORK
+========================= */
+
+.framework{
+background:#020617;
+color:white;
+}
+
+.framework-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:24px;
+margin-top:60px;
+}
+
+.framework-box{
+padding:40px;
+border:1px solid rgba(255,255,255,0.1);
+border-radius:16px;
+background:rgba(255,255,255,0.03);
+transition:0.4s;
+}
+
+.framework-box:hover{
+transform:translateY(-6px);
+border-color:#d4a017;
+}
+
+.framework-box h3{
+font-size:24px;
+margin-bottom:12px;
+}
+
+.framework-box p{
+color:#cbd5e1;
+}
+
+/* =========================
+IDEOLOGY
+========================= */
+
+.ideology{
+background:#ffffff;
+}
+
+.ideology-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:28px;
+margin-top:50px;
+}
+
+.ideology-card{
+padding:40px;
+background:#f8fafc;
+border-left:4px solid #d4a017;
+border-radius:14px;
+}
+
+.ideology-card h3{
+margin-bottom:18px;
+font-size:24px;
+}
+
+/* =========================
+INSIGHTS
+========================= */
+
+.insights{
+background:#f8fafc;
+}
+
+.insight-list{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:24px;
+margin-top:50px;
+}
+
+.insight-item{
+background:white;
+padding:32px;
+border-radius:16px;
+border:1px solid #e2e8f0;
+transition:0.4s;
+}
+
+.insight-item:hover{
+transform:translateY(-5px);
+box-shadow:0 20px 40px rgba(0,0,0,0.06);
+}
+
+.insight-item h4{
+font-size:20px;
+margin-bottom:14px;
+}
+
+/* =========================
+CTA
+========================= */
+
+.cta{
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+.cta h2{
+font-size:52px;
+margin-bottom:24px;
+}
+
+.cta p{
+max-width:760px;
+margin:auto;
+margin-bottom:40px;
+color:#cbd5e1;
+font-size:20px;
+}
+
+/* =========================
+FOOTER
+========================= */
+
+footer{
+background:#020617;
+color:#94a3b8;
+padding:100px 0 40px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:40px;
+}
+
+.footer-logo{
+height:54px;
+margin-bottom:24px;
+}
+
+.footer-title{
+font-size:18px;
+font-weight:700;
+margin-bottom:18px;
+color:white;
+}
+
+.footer-text{
+font-size:15px;
+margin-bottom:12px;
+}
+
+.footer-links a{
+display:block;
+text-decoration:none;
+color:#94a3b8;
+margin-bottom:10px;
+transition:0.3s;
+}
+
+.footer-links a:hover{
+color:#d4a017;
+}
+
+.footer-bottom{
+margin-top:70px;
+padding-top:30px;
+border-top:1px solid rgba(255,255,255,0.08);
+text-align:center;
+font-size:14px;
+}
+
+/* =========================
+SCROLL ANIMATION
+========================= */
+
+.fade-up{
+opacity:0;
+transform:translateY(50px);
+transition:all 1s ease;
+}
+
+.fade-up.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:46px;
+}
+
+.section-title{
+font-size:38px;
+}
+
+.framework-grid{
+grid-template-columns:1fr;
+}
+
+.menu{
+display:none;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.cta h2{
+font-size:38px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+<div class="container nav-inner">
+
+<img src="logo-light.png" class="logo">
+
+<div class="menu">
+<a href="#">About</a>
+<a href="#">Services</a>
+<a href="#">SEF 4.0</a>
+<a href="#">Insights</a>
+<a href="#">Contact</a>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container hero-content fade-up">
+
+<h1>
+Designing Structured Operating Systems
+for High-Performance Organizations
+</h1>
+
+<p>
+We embed coherent operating systems into strategic planning—
+aligning leadership, structure, execution, and digital enablement
+to build resilient organizations that scale with clarity.
+</p>
+
+<a href="#" class="btn">
+Request Strategic Briefing
+</a>
+
+<div class="hero-stats">
+
+<div class="hero-stat">
+Japanese • Korean • French Firms
+</div>
+
+<div class="hero-stat">
+10+ Years Cross-Industry Experience
+</div>
+
+<div class="hero-stat">
+Strategy • Systems • Execution • Performance
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WHY ORGANIZATIONS STRUGGLE -->
+
+<section>
+
+<div class="container fade-up">
+
+<h2 class="section-title">
+Why Organizations Struggle
+</h2>
+
+<p class="section-subtitle">
+The issue is rarely effort.
+Most organizations struggle because strategy, systems,
+and execution operate independently.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Misalignment</h3>
+<p>
+Teams move in different directions without strategic coherence.
+</p>
+</div>
+
+<div class="card">
+<h3>Execution Gaps</h3>
+<p>
+Strategies exist, but operating systems fail to support delivery.
+</p>
+</div>
+
+<div class="card">
+<h3>Leadership Dependency</h3>
+<p>
+Performance relies too heavily on individuals rather than systems.
+</p>
+</div>
+
+<div class="card">
+<h3>Fragmented Operations</h3>
+<p>
+Processes, structure, and culture lack integration.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- POV -->
+
+<section class="pov">
+
+<div class="container fade-up">
+
+<h2 class="section-title">
+Strategic Point of View
+</h2>
+
+<p class="pov-text">
+Most organizations do not fail because of lack of strategy.
+They fail because strategy, systems, and execution
+operate independently.
+
+Longdinovat embeds coherent operating systems into strategic planning—
+ensuring organizations are aligned structurally,
+operationally, digitally, and culturally.
+
+This transforms strategy from presentation into performance.
+</p>
+
+</div>
+
+</section>
+
+<!-- SEF -->
+
+<section class="framework">
+
+<div class="container fade-up">
+
+<h2 class="section-title">
+Strategic Excellence Framework (SEF 4.0)
+</h2>
+
+<div class="framework-grid">
+
+<div class="framework-box">
+<h3>Strategic Leadership</h3>
+<p>
+Aligning vision, direction, governance, and organizational priorities.
+</p>
+</div>
+
+<div class="framework-box">
+<h3>Strategic Service Design</h3>
+<p>
+Designing systems that enhance value creation and experience.
+</p>
+</div>
+
+<div class="framework-box">
+<h3>Execution Systems</h3>
+<p>
+Embedding disciplined systems that drive scalable execution.
+</p>
+</div>
+
+<div class="framework-box">
+<h3>Digital Enablement</h3>
+<p>
+Leveraging digital systems to improve coordination and performance.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- IDEOLOGY -->
+
+<section class="ideology">
+
+<div class="container fade-up">
+
+<h2 class="section-title">
+Core Ideology
+</h2>
+
+<div class="ideology-grid">
+
+<div class="ideology-card">
+<h3>Vision</h3>
+<p>
+To redefine how organizations operate through coherent systems
+that enable sustained performance and resilience.
+</p>
+</div>
+
+<div class="ideology-card">
+<h3>Mission</h3>
+<p>
+To embed structured operating systems at the core of strategic planning—
+aligning leadership, structure, systems, and execution.
+</p>
+</div>
+
+<div class="ideology-card">
+<h3>Values</h3>
+<p>
+Strategic Clarity • System Thinking • Integrity • Human-Centered Design •
+Performance Discipline • Resilience
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INSIGHTS -->
+
+<section class="insights">
+
+<div class="container fade-up">
+
+<h2 class="section-title">
+Latest Insights
+</h2>
+
+<div class="insight-list">
+
+<div class="insight-item">
+<h4>
+Why Strategy Fails Without Systems
+</h4>
+<p>
+Execution gaps emerge when organizations lack coherent operating systems.
+</p>
+</div>
+
+<div class="insight-item">
+<h4>
+Designing Coherent Operating Models
+</h4>
+<p>
+Building organizational alignment through systems thinking.
+</p>
+</div>
+
+<div class="insight-item">
+<h4>
+SEF 4.0 Explained
+</h4>
+<p>
+A framework for integrating leadership, systems, and execution.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+<div class="container fade-up">
+
+<h2>
+Build an Organization That Performs by Design
+</h2>
+
+<p>
+Longdinovat helps organizations transform complexity into clarity—
+through structured systems, disciplined execution, and strategic alignment.
+</p>
+
+<a href="#" class="btn">
+Start the Conversation
+</a>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container footer-grid">
+
+<div>
+
+<img src="logo-dark.png" class="footer-logo">
+
+<p class="footer-text">
+Designing organizations that perform by design.
+</p>
+
+<p class="footer-text">
+Structured Operating Systems • Strategic Excellence • Performance
+</p>
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Navigation
+</div>
+
+<div class="footer-links">
+<a href="#">About</a>
+<a href="#">Services</a>
+<a href="#">SEF 4.0</a>
+<a href="#">Insights</a>
+</div>
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Solutions
+</div>
+
+<div class="footer-links">
+<a href="#">Strategic Planning</a>
+<a href="#">Operating Systems</a>
+<a href="#">Execution Systems</a>
+<a href="#">Digital Enablement</a>
+</div>
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Contact
+</div>
+
+<p class="footer-text">
+info@longdinovat.com
+</p>
+
+<p class="footer-text">
+Phnom Penh, Cambodia
+</p>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 Longdinovat. All rights reserved.
+</div>
+
+</footer>
+
+<!-- SCROLL JS -->
+
+<script>
+
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('active');
+}
+});
+});
+
+document.querySelectorAll('.fade-up').forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
